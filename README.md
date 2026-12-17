@@ -29,7 +29,7 @@ npm.cmd --prefix skills/aigei-video test
 node skills/aigei-video/materials.mjs stats
 ```
 
-私有仓库需先取得读取权限。初始化会创建本机的工作目录、空看片库和[稻草人结构示例](examples/model-application/story.json)，再次运行保留已有数据。用浏览器打开 `library/index.html`。首次运行素材数为 0 属于正常情况。
+仓库可公开克隆，首次试跑无需 GitHub 账号。初始化会创建本机的工作目录、空看片库和[稻草人结构示例](examples/model-application/story.json)，再次运行保留已有数据。用浏览器打开 `library/index.html`。首次运行素材数为 0 属于正常情况。
 
 ### 配置密钥和工具路径
 

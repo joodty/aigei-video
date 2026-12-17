@@ -1,0 +1,46 @@
+[
+  {
+    "id": "try-sfx",
+    "kind": "sfx",
+    "keyword": "海浪",
+    "pinyin": [
+      "hailang"
+    ],
+    "target": "大海海浪声"
+  },
+  {
+    "id": "try-similar",
+    "kind": "similar",
+    "keyword": "咖啡注水",
+    "pinyin": [
+      "kafeizhushui"
+    ],
+    "target": "手冲咖啡注水绕圈",
+    "occurrence": 1
+  },
+  {
+    "id": "try-pack",
+    "kind": "pack",
+    "keyword": "高考倒计时",
+    "pinyin": [
+      "gaokao",
+      "daojishi"
+    ],
+    "target": "梦幻插画风格高考倒计时长屏海报AEPR剪映",
+    "video": "输出_1.mp4",
+    "scrolls": 14
+  },
+  {
+    "id": "try-design",
+    "kind": "design",
+    "keyword": "公众号首图",
+    "target": "流量课程倒计时-公众号首图-教育培训-创意",
+    "from": "流量黑马 谁与争锋",
+    "to": "秋招直播课",
+    "toPinyin": [
+      "qiuzhao",
+      "zhibo",
+      "ke"
+    ]
+  }
+]

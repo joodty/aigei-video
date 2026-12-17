@@ -1,0 +1,280 @@
+{
+  "template": "model-application",
+  "accent": "#FFD06B",
+  "font": "font",
+  "delivery": {
+    "id": "example-scarecrow",
+    "name": "麦田里的稻草人",
+    "batch": "示例",
+    "category": "3D 模型",
+    "scene": "风过金穗",
+    "product": "3D 模型",
+    "format": "项目应用",
+    "topic": "麦田场景",
+    "tags": "稻草人模型、麦田、风车、三维场景",
+    "title": "田埂边缺个稻草人，模型去哪儿找？",
+    "scope": "示例未授权，仅供检查镜头结构",
+    "review": "review.md"
+  },
+  "assets": {
+    "font": {
+      "file": "media/font.ttf",
+      "url": "local:example/font",
+      "license": "待核实",
+      "evidence": "evidence/font.md"
+    },
+    "music": {
+      "file": "media/music.mp3",
+      "url": "local:example/music",
+      "license": "待核实",
+      "evidence": "evidence/music.md"
+    },
+    "voice1": {
+      "file": "media/voice1.mp3",
+      "text": "风车和麦田都搭好了，想在田埂边放个稻草人，去哪儿找模型？",
+      "url": "local:example/voice1",
+      "license": "待核实",
+      "evidence": "evidence/voice1.md"
+    },
+    "voice2": {
+      "file": "media/voice2.mp3",
+      "text": "上爱给网，搜「稻草人」模型，页面上有不同样式的稻草人。",
+      "url": "local:example/voice2",
+      "license": "待核实",
+      "evidence": "evidence/voice2.md"
+    },
+    "voice3": {
+      "file": "media/voice3.mp3",
+      "text": "田埂边放着稻草人，草帽、围巾和张开的手臂都看得清楚。",
+      "url": "local:example/voice3",
+      "license": "待核实",
+      "evidence": "evidence/voice3.md"
+    },
+    "searchSeq": {
+      "pattern": "media/searchSeq/{3}.jpg",
+      "first": 0,
+      "count": 57,
+      "url": "local:example/searchSeq",
+      "license": "待核实",
+      "evidence": "evidence/searchSeq.md"
+    },
+    "emptyView": {
+      "pattern": "media/emptyView/{3}.jpg",
+      "first": 0,
+      "count": 240,
+      "url": "local:example/emptyView",
+      "license": "待核实",
+      "evidence": "evidence/emptyView.md"
+    },
+    "subjV2": {
+      "pattern": "media/subjV2/{3}.jpg",
+      "first": 0,
+      "count": 240,
+      "url": "local:example/subjV2",
+      "license": "待核实",
+      "evidence": "evidence/subjV2.md"
+    },
+    "catalog": {
+      "file": "media/catalog.jpg",
+      "url": "local:example/catalog",
+      "license": "待核实",
+      "evidence": "evidence/catalog.md"
+    },
+    "role": {
+      "file": "media/role.jpg",
+      "url": "local:example/role",
+      "license": "待核实",
+      "evidence": "evidence/role.md"
+    },
+    "town": {
+      "pattern": "media/town/{3}.jpg",
+      "first": 1132,
+      "count": 34,
+      "url": "local:example/town",
+      "license": "待核实",
+      "evidence": "evidence/town.md"
+    },
+    "mech": {
+      "file": "media/mech.jpg",
+      "url": "local:example/mech",
+      "license": "待核实",
+      "evidence": "evidence/mech.md"
+    },
+    "voice7": {
+      "file": "media/voice7.mp3",
+      "text": "爱给网三维模型库，汇集了丰富的模型资源。",
+      "url": "local:example/voice7",
+      "license": "待核实",
+      "evidence": "evidence/voice7.md"
+    },
+    "voice8": {
+      "file": "media/voice8.mp3",
+      "text": "人物、街景、机械，各种模型都能找。",
+      "url": "local:example/voice8",
+      "license": "待核实",
+      "evidence": "evidence/voice8.md"
+    },
+    "voice9": {
+      "file": "media/voice9.mp3",
+      "text": "更多好模型，等你来爱给网探索。",
+      "url": "local:example/voice9",
+      "license": "待核实",
+      "evidence": "evidence/voice9.md"
+    }
+  },
+  "shots": [
+    {
+      "role": "before",
+      "title": "麦田搭好了，还缺个稻草人",
+      "line": "去哪儿找模型？",
+      "note": "",
+      "show": [
+        {
+          "key": "emptyView",
+          "from": 0,
+          "to": 137
+        }
+      ],
+      "lead": 0.1,
+      "tail": 0.3,
+      "voice": "voice1",
+      "text": "风车和麦田都搭好了，想在田埂边放个稻草人，去哪儿找模型？"
+    },
+    {
+      "role": "source",
+      "title": "上爱给网搜「稻草人」",
+      "line": "挑一款适合麦田的造型",
+      "note": "",
+      "show": [
+        {
+          "key": "searchSeq",
+          "from": 0,
+          "to": 56
+        }
+      ],
+      "lead": 0.1,
+      "tail": 0.3,
+      "voice": "voice2",
+      "text": "上爱给网，搜「稻草人」模型，页面上有不同样式的稻草人。"
+    },
+    {
+      "role": "apply",
+      "title": "放到田埂边看看",
+      "line": "草帽和红围巾",
+      "note": "",
+      "show": [
+        {
+          "key": "subjV2",
+          "from": 0,
+          "to": 126
+        }
+      ],
+      "lead": 0.1,
+      "tail": 0.3,
+      "voice": "voice3",
+      "text": "田埂边放着稻草人，草帽、围巾和张开的手臂都看得清楚。"
+    },
+    {
+      "role": "after",
+      "title": "放到田埂边看看",
+      "line": "草帽和红围巾",
+      "note": "",
+      "seconds": 3.7666666666666666,
+      "show": [
+        {
+          "key": "subjV2",
+          "from": 127,
+          "to": 239
+        }
+      ]
+    },
+    {
+      "role": "cta",
+      "title": "爱给网 3D 模型库",
+      "line": "多种模型可选",
+      "show": [
+        {
+          "key": "catalog",
+          "crop": [
+            70,
+            195,
+            530,
+            340
+          ],
+          "weight": 1.35
+        }
+      ],
+      "lead": 0.18,
+      "tail": 0.48,
+      "note": "",
+      "voice": "voice7",
+      "text": "爱给网三维模型库，汇集了丰富的模型资源。"
+    },
+    {
+      "role": "cta",
+      "title": "人物、街景、机械",
+      "line": "多种类型可选",
+      "show": [
+        {
+          "key": "role",
+          "crop": [
+            395,
+            100,
+            470,
+            640
+          ],
+          "weight": 1
+        },
+        {
+          "key": "town",
+          "from": 0,
+          "to": 33,
+          "weight": 1.25
+        },
+        {
+          "key": "mech",
+          "crop": [
+            270,
+            235,
+            860,
+            470
+          ],
+          "weight": 1.2
+        }
+      ],
+      "lead": 0.12,
+      "tail": 0.55,
+      "note": "",
+      "voice": "voice8",
+      "text": "人物、街景、机械，各种模型都能找。"
+    },
+    {
+      "role": "cta",
+      "title": "更多模型，等你探索",
+      "line": "找 3D 模型，上爱给网",
+      "show": [
+        {
+          "key": "catalog",
+          "crop": [
+            62,
+            196,
+            704,
+            350
+          ]
+        }
+      ],
+      "lead": 0.15,
+      "tail": 0.55,
+      "note": "",
+      "voice": "voice9",
+      "text": "更多好模型，等你来爱给网探索。"
+    }
+  ],
+  "credit": "",
+  "bed": {
+    "key": "music",
+    "offset": 2,
+    "db": -29,
+    "fadeOut": 0.9
+  }
+}

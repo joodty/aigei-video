@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=720, initial-scale=1" />
+<title>Aigei Manju Template</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 720px;
+    height: 1280px;
+    overflow: hidden;
+    background: #0b1220;
+    font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", "SimHei", sans-serif;
+    color: #fff;
+    -webkit-font-smoothing: antialiased;
+  }
+  .stage {
+    position: relative;
+    width: 720px;
+    height: 1280px;
+    overflow: hidden;
+  }
+  /* 全屏背景图 */
+  .bg-img {
+    position: absolute;
+    inset: 0;
+    width: 720px;
+    height: 1280px;
+    object-fit: cover;
+    display: none;
+  }
+  .bg-img.visible { display: block; }
+  .bg-img.dim { filter: brightness(0.42) saturate(0.85); }
+
+  /* 顶部与底部暗角渐变 */
+  .vignette {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(180deg, rgba(6,10,18,0.78) 0%, rgba(6,10,18,0.22) 26%, rgba(6,10,18,0.05) 55%, rgba(6,10,18,0.82) 100%);
+    pointer-events: none;
+  }
+
+  /* 第2段深蓝科技渐变背景 */
+  .search-bg {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 20% 10%, #1d3557 0%, #0d1b2a 55%, #070d16 100%);
+    display: none;
+  }
+  .search-bg.visible { display: block; }
+
+  /* 顶部信息栏 */
+  .top-bar {
+    position: absolute;
+    top: 46px;
+    left: 44px;
+    right: 44px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 10;
+  }
+  .top-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 26px;
+    font-weight: 700;
+    color: #f3f7ff;
+    letter-spacing: 1px;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.6);
+  }
+  .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #d8ff5e;
+    box-shadow: 0 0 10px rgba(216,255,94,0.8);
+  }
+  .top-right {
+    font-size: 24px;
+    color: rgba(235,242,255,0.78);
+    font-weight: 600;
+  }
+
+  /* 段1：开场大标题 + 亮绿爱给网胶囊（硬编码常驻，不可关闭） */
+  .seg1-header {
+    position: absolute;
+    top: 108px;
+    left: 44px;
+    right: 44px;
+    z-index: 10;
+    display: none;
+  }
+  .seg1-header.visible { display: block; }
+  .scene-title {
+    font-size: 74px;
+    font-weight: 900;
+    line-height: 1.12;
+    letter-spacing: 2px;
+    color: #ffffff;
+    text-shadow: 0 6px 24px rgba(0,0,0,0.75);
+  }
+  .brand-capsule {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 22px;
+    padding: 10px 30px;
+    border-radius: 18px;
+    background: #d9ff63;
+    color: #0e1726;
+    font-size: 38px;
+    font-weight: 900;
+    letter-spacing: 3px;
+    box-shadow: 0 10px 28px rgba(217,255,99,0.35);
+  }
+
+  /* 段2：站内搜索大标题 + 竖版真实截图卡片 */
+  .seg2-wrap {
+    position: absolute;
+    top: 110px;
+    left: 40px;
+    right: 40px;
+    z-index: 10;
+    display: none;
+  }
+  .seg2-wrap.visible { display: block; }
+  .search-heading {
+    font-size: 62px;
+    font-weight: 900;
+    color: #ffffff;
+    margin-bottom: 26px;
+    letter-spacing: 1px;
+  }
+  .search-card {
+    width: 640px;
+    height: 670px;
+    border-radius: 26px;
+    overflow: hidden;
+    background: #ffffff;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.55);
+    border: 2px solid rgba(255,255,255,0.18);
+  }
+  .search-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    display: block;
+  }
+
+  /* 段3：声音实听逐层标签 + 波形预留槽 + 底部真实素材来源 */
+  .seg3-wrap {
+    position: absolute;
+    top: 112px;
+    left: 44px;
+    right: 44px;
+    z-index: 10;
+    display: none;
+  }
+  .seg3-wrap.visible { display: block; }
+  .layers-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    font-size: 40px;
+    font-weight: 900;
+    color: #ffffff;
+    text-shadow: 0 4px 16px rgba(0,0,0,0.85);
+    line-height: 1.25;
+  }
+  .layer-plus {
+    color: #d9ff63;
+    font-weight: 900;
+  }
+  /* 波形预留区（y=184..248, x=44..420），由 Node 逐帧实时绘制真实混音波形 */
+  .wave-slot {
+    margin-top: 18px;
+    width: 380px;
+    height: 64px;
+  }
+
+  /* 段4：结尾搜爱给网 CTA */
+  .seg4-wrap {
+    position: absolute;
+    top: 360px;
+    left: 48px;
+    right: 48px;
+    z-index: 10;
+    text-align: center;
+    display: none;
+  }
+  .seg4-wrap.visible { display: flex; flex-direction: column; align-items: center; }
+  .cta-sub {
+    font-size: 44px;
+    font-weight: 800;
+    color: #f4f7ff;
+    margin-bottom: 34px;
+    letter-spacing: 2px;
+  }
+  .cta-pill {
+    width: 560px;
+    height: 128px;
+    border-radius: 64px;
+    background: #d9ff63;
+    color: #101828;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    font-size: 62px;
+    font-weight: 900;
+    letter-spacing: 4px;
+    box-shadow: 0 18px 46px rgba(217,255,99,0.35);
+  }
+  .cta-url {
+    margin-top: 32px;
+    font-size: 36px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.85);
+    letter-spacing: 1px;
+  }
+  .cta-hint {
+    margin-top: 38px;
+    font-size: 32px;
+    color: rgba(255,255,255,0.75);
+  }
+
+  /* 底部半透明磨砂圆角字幕条 */
+  .subtitle-box {
+    position: absolute;
+    left: 44px;
+    right: 44px;
+    bottom: 126px;
+    min-height: 112px;
+    padding: 22px 30px;
+    border-radius: 26px;
+    background: rgba(12, 16, 26, 0.78);
+    border: 1.5px solid rgba(255,255,255,0.18);
+    backdrop-filter: blur(10px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    z-index: 20;
+    box-shadow: 0 12px 34px rgba(0,0,0,0.45);
+  }
+  .subtitle-box.visible { display: flex; }
+  .subtitle-text {
+    font-size: 40px;
+    font-weight: 800;
+    line-height: 1.32;
+    color: #ffffff;
+    white-space: pre-line;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.6);
+  }
+
+  /* 第3段末尾真实素材来源条 */
+  .credit-bar {
+    position: absolute;
+    left: 36px;
+    right: 36px;
+    bottom: 58px;
+    text-align: center;
+    font-size: 24px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.88);
+    text-shadow: 0 2px 10px rgba(0,0,0,0.9);
+    display: none;
+    z-index: 20;
+  }
+  .credit-bar.visible { display: block; }
+</style>
+</head>
+<body>
+<div class="stage">
+  <img id="bgImg" class="bg-img" alt="" />
+  <div id="searchBg" class="search-bg"></div>
+  <div id="vignette" class="vignette"></div>
+
+  <div class="top-bar">
+    <div class="top-pill"><span class="dot"></span><span id="topLeft">AI 漫剧</span></div>
+    <div class="top-right" id="topRight"></div>
+  </div>
+
+  <div id="seg1" class="seg1-header">
+    <div class="scene-title" id="sceneTitle"></div>
+    <div class="brand-capsule">爱给网</div>
+  </div>
+
+  <div id="seg2" class="seg2-wrap">
+    <div class="search-heading" id="searchHeading"></div>
+    <div class="search-card"><img id="searchShot" alt="" /></div>
+  </div>
+
+  <div id="seg3" class="seg3-wrap">
+    <div class="layers-row" id="layersRow"></div>
+    <div class="wave-slot"></div>
+  </div>
+
+  <div id="seg4" class="seg4-wrap">
+    <div class="cta-sub">做漫剧，找声音</div>
+    <div class="cta-pill"><span>🔍</span><span>搜 爱给网</span></div>
+    <div class="cta-url">aigei.com</div>
+    <div class="cta-hint">收藏起来，随时用</div>
+  </div>
+
+  <div id="subtitleBox" class="subtitle-box">
+    <div class="subtitle-text" id="subtitleText"></div>
+  </div>
+
+  <div id="creditBar" class="credit-bar"></div>
+</div>
+
+<script>
+window.renderState = async function(state) {
+  const bgImg = document.getElementById('bgImg');
+  const searchBg = document.getElementById('searchBg');
+  const vignette = document.getElementById('vignette');
+  const topLeft = document.getElementById('topLeft');
+  const topRight = document.getElementById('topRight');
+  const seg1 = document.getElementById('seg1');
+  const seg2 = document.getElementById('seg2');
+  const seg3 = document.getElementById('seg3');
+  const seg4 = document.getElementById('seg4');
+  const subtitleBox = document.getElementById('subtitleBox');
+  const subtitleText = document.getElementById('subtitleText');
+  const creditBar = document.getElementById('creditBar');
+
+  seg1.classList.remove('visible');
+  seg2.classList.remove('visible');
+  seg3.classList.remove('visible');
+  seg4.classList.remove('visible');
+  bgImg.classList.remove('visible', 'dim');
+  searchBg.classList.remove('visible');
+  vignette.style.display = 'block';
+
+  const loadImg = (imgEl, src) => new Promise((resolve) => {
+    if (!src) return resolve();
+    if (imgEl.dataset.src === src && imgEl.complete) return resolve();
+    imgEl.onload = () => resolve();
+    imgEl.onerror = () => resolve();
+    imgEl.dataset.src = src;
+    imgEl.src = src;
+  });
+
+  if (state.segment === 1) {
+    await loadImg(bgImg, state.heroDataUrl);
+    bgImg.classList.add('visible');
+    topLeft.textContent = 'AI 漫剧';
+    topRight.textContent = '';
+    document.getElementById('sceneTitle').textContent = state.sceneTitle || '';
+    seg1.classList.add('visible');
+  } else if (state.segment === 2) {
+    searchBg.classList.add('visible');
+    vignette.style.display = 'none';
+    topLeft.textContent = '爱给网';
+    topRight.textContent = '站内搜索';
+    document.getElementById('searchHeading').textContent = state.searchHeading || '';
+    await loadImg(document.getElementById('searchShot'), state.searchShotDataUrl);
+    seg2.classList.add('visible');
+  } else if (state.segment === 3) {
+    await loadImg(bgImg, state.heroDataUrl);
+    bgImg.classList.add('visible');
+    topLeft.textContent = '声音实听';
+    topRight.textContent = state.sceneTitle || '';
+    const row = document.getElementById('layersRow');
+    row.innerHTML = '';
+    (state.activeLayers || []).forEach((label, idx) => {
+      if (idx > 0) {
+        const plus = document.createElement('span');
+        plus.className = 'layer-plus';
+        plus.textContent = '+';
+        row.appendChild(plus);
+      }
+      const sp = document.createElement('span');
+      sp.textContent = label;
+      row.appendChild(sp);
+    });
+    seg3.classList.add('visible');
+  } else if (state.segment === 4) {
+    await loadImg(bgImg, state.heroDataUrl);
+    bgImg.classList.add('visible', 'dim');
+    topLeft.textContent = 'AI 漫剧';
+    topRight.textContent = '音效 · 配乐';
+    seg4.classList.add('visible');
+  }
+
+  if (state.subtitle) {
+    subtitleText.textContent = state.subtitle;
+    subtitleBox.classList.add('visible');
+  } else {
+    subtitleBox.classList.remove('visible');
+  }
+
+  if (state.showCredit && state.creditText) {
+    creditBar.textContent = state.creditText;
+    creditBar.classList.add('visible');
+  } else {
+    creditBar.classList.remove('visible');
+  }
+
+  if (document.fonts && document.fonts.ready) await document.fonts.ready;
+  await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+  return true;
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>爱给看片库</title><link rel="stylesheet" href="assets/library.css"><script defer src="data/catalog.js"></script><script defer src="assets/library.js"></script></head>
+<body>
+<aside>
+ <a class="brand" href="index.html"><svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="M2 9Q2 2 9 2H27Q34 2 34 9V27Q34 34 27 34H9Q2 34 2 27Z" fill="#75edbb"/><path d="M14 9L27 17Q28 18 27 19L14 27Z" fill="#112725"/><path d="M9 11V25" stroke="#112725" stroke-width="2.8" stroke-linecap="round"/></svg>爱给<span>看片库</span></a>
+ <nav id="side" aria-label="选择片库"></nav>
+ <footer><div><i></i> 本地片库</div><small id="updated"></small></footer>
+</aside>
+<main>
+ <header><div class="breadcrumb">爱给制片 <span> / </span> <b id="crumb">全部作品</b></div><label class="search"><span data-ico="search"></span><input type="search" id="search" placeholder="搜片名、素材、关键词" aria-label="搜索片名、素材、关键词"><kbd>/</kbd></label><button id="export" title="导出当前筛选结果为 CSV"><span data-ico="export"></span>导出清单</button></header>
+ <section class="content">
+  <div class="heading"><h1 id="title">全部作品</h1><span id="count" aria-live="polite"></span><div class="views"><button id="gridView" title="海报视图" aria-label="海报视图" data-ico="grid"></button><button id="listView" title="列表视图" aria-label="列表视图" data-ico="list"></button></div></div>
+  <div class="reviewTabs" id="reviewTabs" role="group" aria-label="验收与版本"></div>
+  <div class="bar"><div id="scopeHint"></div><div class="filters">
+   <select id="publish" aria-label="发布状态"><option value="">全部发布状态</option><option>已上线</option><option>待上线</option><option>试片</option></select>
+   <select id="batch" aria-label="批次"></select>
+   <select id="date" aria-label="制作日期"></select>
+   <select id="sort" aria-label="排序"><option value="new">最新制作</option><option value="old">最早制作</option><option value="name">片名顺序</option><option value="short">时长从短到长</option></select>
+  </div></div>
+  <div id="movies"></div>
+  <div id="empty" hidden><h2>没有符合条件的版本</h2><p id="hint"></p><button id="reset">查看全部版本</button></div>
+ </section>
+</main>
+<dialog id="viewer">
+ <div class="inside">
+  <div class="screen"><video id="player" playsinline controls preload="metadata"></video></div>
+  <section class="info">
+   <div class="tools"><span id="pos"></span><button id="star" aria-label="收藏"></button><button id="close" data-ico="close" aria-label="关闭播放器"></button></div>
+   <div id="details"></div>
+   <div class="step"><button id="prev"><span data-ico="left"></span>上一条</button><button id="next">下一条<span data-ico="right"></span></button></div>
+  </section>
+ </div>
+</dialog>
+<noscript>请在浏览器中启用 JavaScript 后打开。</noscript>
+</body></html>

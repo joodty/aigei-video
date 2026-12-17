@@ -1,0 +1,20 @@
+<!doctype html><html><meta charset="utf-8"><title>canal | 3D</title>
+<style>body{display:grid;place-items:center;background:#090c14;margin:0}canvas{height:min(100vh,177.77vw)}</style>
+<canvas></canvas>
+<script type=module>
+const post=(p,body)=>fetch('/'+p,{method:'POST',body})
+console.error=(...a)=>post('err',a.join(' '))
+try{
+const cfg=await(await fetch('/cfg')).json(),canvas=document.querySelector('canvas')
+Object.assign(canvas,{width:cfg.width,height:cfg.height})
+const gl=canvas.getContext('webgl2',{antialias:false,preserveDrawingBuffer:true})
+await post('log',gl.getParameter(gl.getExtension('WEBGL_debug_renderer_info').UNMASKED_RENDERER_WEBGL))
+const draw=await (await import('./scene.js')).create(canvas,cfg)
+if(cfg.live){
+ let t=0,then=performance.now(),play=true
+ onkeydown=e=>{if(e.code==='Space')play=!play;else if(e.key.startsWith('Arrow')){play=false;t=(8+t+(e.key==='ArrowLeft'?-1:1)/30)%8}}
+ function loop(now){if(play)t=(t+(now-then)*.001)%8;then=now;draw(t);requestAnimationFrame(loop)}
+ requestAnimationFrame(loop)
+}else for(const t of cfg.list){draw(t);await post('frame',await new Promise(r=>canvas.toBlob(r,'image/jpeg',.96)))}
+}catch(e){document.body.append(String(e));await post('err',String(e.stack||e))}
+</script></html>

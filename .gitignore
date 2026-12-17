@@ -4,6 +4,10 @@
 !/README.md
 !/scripts/
 !/examples/
+!/scenes/
+/scenes/*/tests/
+/scenes/*/frames/
+/scenes/*/models/
 !/skills/
 !/library/
 /library/*
@@ -38,3 +42,4 @@
 **/*.gif
 **/*.glb
 **/*.zip
+!/scenes/overview.jpg

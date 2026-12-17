@@ -15,6 +15,7 @@ if(!fs.existsSync(groups))fs.writeFileSync(groups,'[]\n',{flag:'wx'})
 const sample='work/examples/model-application/story.json'
 if(!fs.existsSync(sample))fs.copyFileSync('examples/model-application/story.json',sample,fs.constants.COPYFILE_EXCL)
 if(!fs.existsSync('library/data/catalog.js'))execFileSync(process.execPath,['library/scripts/build.mjs'],{windowsHide:true,stdio:'inherit'})
+execFileSync(process.execPath,['scripts/install-scenes.mjs'],{windowsHide:true,stdio:'inherit'})
 execFileSync(process.execPath,['skills/aigei-video/model3d.mjs','audit',sample],{windowsHide:true,stdio:'inherit'})
 const options={windowsHide:true,encoding:'utf8'}
 try{

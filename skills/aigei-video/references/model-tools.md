@@ -2,6 +2,8 @@
 
 在项目根目录执行，Node 24，按仓库 README 配置 FFmpeg。由 Codex 维护工具，DeepSeek 只填每片配置、使用工具、核实来源、逐片看和听。广告创意按 [C 项目应用](model3d.md)。不影响其他广告模板。
 
+仓库附带 [12 套可复用场景](../../../scenes/README.md)。从项目根运行 node scripts/install-scenes.mjs 可在 work/scene-library 中准备工作副本。主目录按场景名直接引用，旧制片电脑的精修版本若存放在 model-v2 子目录，则按实际相对路径指定。
+
 ## 先找能复用的实搜和场景
 
 ```powershell
@@ -38,8 +40,7 @@ inventory 读取指定批次各组 ads 子目录，列出关键词、原 story �
 
 ```json
 {
-  "scene": {"master": "wheatfield/model-v2", "take": "a"},
-  "searchStory": "work/model-ads-1217/manager-review/scarecrow-library/story.json"
+  "scene": {"master": "wheatfield", "take": "a"}
 }
 ```
 

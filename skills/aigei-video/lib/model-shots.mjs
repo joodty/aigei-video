@@ -58,7 +58,7 @@ export async function captureScene(base,{master,take,view='',model,placement={}}
        fs.copyFileSync(glb,path.join(dir,'models',subject.file))
      }
      console.log('渲染',master,variant,view||'main')
-     execFileSync(process.execPath,['render.mjs','movie','1920','2','0',variant,'1',...(view?[view]:[])],{cwd:dir,windowsHide:true,timeout:480000,stdio:['ignore','ignore','inherit']})
+     execFileSync(process.execPath,['render.mjs','movie','1920','2','0',variant,'1',...(view?[view]:[])],{cwd:dir,windowsHide:true,timeout:480000,env:setting('CHROME')?{...process.env,CHROME:setting('CHROME')}:process.env,stdio:['ignore','ignore','inherit']})
      check(read(path.join(dir,'frames/take.json')).variant===variant,'出帧未完成')
      return {count:240,folder:'frames',url:'local:scene/'+master+'/'+digest(input)}
    })

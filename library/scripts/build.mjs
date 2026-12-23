@@ -68,3 +68,8 @@ movies.sort((a,b)=>b.date.localeCompare(a.date)||a.id.localeCompare(b.id))
 const payload='window.AIGEI_MOVIES='+JSON.stringify({updated:stamp(Date.now()),movies:movies.filter(x=>!x.reviewOnly),reviewOnly:movies.filter(x=>x.reviewOnly)},null,1)+';\n'
 fs.writeFileSync('data/catalog.js.tmp',payload);fs.renameSync('data/catalog.js.tmp','data/catalog.js')
 console.log(seen.size,'个版本，含本地退回试片',movies.filter(x=>x.reviewOnly).length)
+// 本地运营扩展可选，离线快照更新失败不改变本次影片交付结果。
+if(fs.existsSync('../skills/aigei-video-ops/store.mjs')&&fs.existsSync('../work')){
+ try{(await import('../../skills/aigei-video-ops/store.mjs')).files().snapshot()}
+ catch(e){console.warn('选题快照未更新，检查后用 ops.mjs build 重建。',e.message)}
+}

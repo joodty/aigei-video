@@ -1,0 +1,4 @@
+interface:
+  display_name: "爱给选题与复盘"
+  short_description: "复盘营销视频效果，管理模板与选题，安排下一批制片任务"
+  default_prompt: "使用 $aigei-video-ops 复盘本周各平台表现并给出下一批选题建议。"

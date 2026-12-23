@@ -1,5 +1,6 @@
 import {ffmpeg} from './env.mjs'
 import {check,read} from './delivery.mjs'
+import {timeline} from './tutorial-editor.mjs'
 import {decodeAudioToFloat32Stereo as decode,analyzeLoudness as loud,writeWav16Stereo} from './audio-util.mjs'
 const hz=48000, fps=30
 const assertNumber=(x,min,max)=>Number.isFinite(x)&&x>=min&&x<=max
@@ -38,7 +39,7 @@ export function score(ctx){
   if(vo)layers.push({key:s.voice,start:start+lead,len:vo.durationSec,db:-16,voice:true})
   function add(c,t,idx=0){
    check(assertNumber(t,0,sec-.001)&&t+1e-5>=(s.dry||0),'音效超出镜头或侵入无声段 '+c.key)
-   const rate=c.rates?c.rates[idx%c.rates.length]:1
+   const rate=c.rates?c.rates[idx%c.rates.length]:c.rate??1
    const len=c.len??sec-t
    check(assertNumber(len,.005,sec-t+.001),'音效超长 '+c.key)
    layers.push({...c,start:start+t,len,rate})
@@ -59,19 +60,30 @@ export function score(ctx){
  check(frame<=18000,'请检查总时长')
  if(j.bed)layers.unshift({...j.bed,start:0,len:frame/fps})
  const mix=new Float32Array(frame*3200)
+ const stems=new Map()
+ for(const s of shots)if(s.editor){
+   check(j.template==='content-tutorial','分轨演示只用于内容教程')
+   s.timeline=timeline(s,layers,stems,hz)
+ }
  for(const x of layers){
    const {key,start,len,offset=0,rate=1,db=-20}=x
    const src=pcm(key),pos=Math.round(start*hz),skip=Math.round(offset*hz),count=Math.round(len*hz)
    check(assertNumber(offset,0,src.durationSec)&&assertNumber(db,-55,-5)&&assertNumber(rate,.4,2)&&skip+Math.floor((count-1)*rate)<src.frames,'音轨截取或电平错误 '+key)
    const gainStats=loud(src.samples.subarray(skip*2,(skip+Math.ceil(count*rate))*2))
    check(gainStats.activeRmsDb>-55,'无有效声音 '+key)
-   const gain=Math.min(.85/gainStats.peak,10**((db-gainStats.activeRmsDb)/20))
+   const trim=x.trimDb??0,stem=stems.get(x)
+   check(assertNumber(trim,-36,0),'衰减范围为 -36 到 0 dB')
+   const gain=Math.min(.85/gainStats.peak,10**((db-gainStats.activeRmsDb)/20))*10**(trim/20)
    const up=Math.min(count*.25,hz*(x.fadeIn??(x.voice ? .004:.014)))
    const down=Math.min(count*.25,hz*(x.fadeOut??(x.voice ? .008:.25)))
    check(up>0&&down>0,'淡化时间应大于 0')
    for(let i=0;i<count;i++){
      const k=(skip+Math.floor(i*rate))*2,g=gain*Math.min(1,i/up,(count-1-i)/down)
-     for(let ch=0;ch<2;ch++)mix[(pos+i)*2+ch]+=g*src.samples[k+ch]
+     for(let ch=0;ch<2;ch++){
+       const sample=g*src.samples[k+ch]
+       mix[(pos+i)*2+ch]+=sample
+       if(stem)stem[(pos+i-stem.origin)*2+ch]+=sample
+     }
    }
  }
  const bars=[]

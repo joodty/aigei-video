@@ -5,7 +5,8 @@ import {spawnSync} from 'node:child_process'
 import {fileURLToPath} from 'node:url'
 import {check,inspectVideo,local,read} from './delivery.mjs'
 
-const version=2
+export const qualityVersion=2
+const version=qualityVersion
 const ocrScript=fileURLToPath(new URL('quality-ocr.ps1',import.meta.url))
 const round=n=>Math.round(n*100)/100
 

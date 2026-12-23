@@ -37,7 +37,7 @@ function exportClip(video,dir,{start,length}){
     videoHash:sha(path.join(dir,mp4)),imageHash:sha(path.join(dir,jpg)),observation:''}
 }
 
-function verify(dir,record,movie){
+export function verifySamples(dir,record,movie){
   check(record.id===movie.id&&record.sha256===movie.sha256,'成片版本不匹配，请重新抽样')
   const expected=samples(movie.frames,record.extraSeconds)
   check(record.clips?.length===expected.length,'审片片段数量不符')
@@ -53,14 +53,14 @@ export function prepareReview(manifest,{movie,video},extraSeconds){
   const {dir}=location(manifest,movie)
   const file=path.join(dir,'observations.json')
   const old=fs.existsSync(file)?read(file):null
-  if(old)verify(dir,old,movie)
+  if(old)verifySamples(dir,old,movie)
   const extra=[...new Set([...(old?.extraSeconds||[]),...extraSeconds])]
   const times=samples(movie.frames,extra)
-  if(!old||times.length>old.clips.length){
+  if(!old||times.length>old.clips.length||extra.length!==old.extraSeconds.length){
     fs.mkdirSync(dir,{recursive:true})
     const clips=times.map(s=>old?.clips.find(c=>c.startFrame===s.start)||exportClip(video,dir,s))
     const record={id:movie.id,sha256:movie.sha256,extraSeconds:extra,reviewer:old?.reviewer||'',verdict:'待复核',clips}
-    verify(dir,record,movie)
+    verifySamples(dir,record,movie)
     const tmp=file+'.'+process.pid+'.tmp'
     fs.writeFileSync(tmp,JSON.stringify(record,null,2))
     fs.renameSync(tmp,file)
@@ -74,7 +74,7 @@ export function verifyReview(manifest,movie,required){
   const file=path.join(dir,'observations.json')
   check(fs.existsSync(file),'当前版本尚未抽样，请先运行 deliver.mjs --review '+manifest)
   const record=read(file)
-  verify(dir,record,movie)
+  verifySamples(dir,record,movie)
   check(record.verdict==='通过','自检状态为“'+(record.verdict||'未填写')+'”，请处理未结项后复核 '+file)
   check(record.reviewer?.trim(),'缺少实际复核人 '+file)
   const notes=record.clips.map(c=>c.observation?.trim())

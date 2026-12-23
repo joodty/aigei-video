@@ -1,0 +1,4 @@
+interface:
+  display_name: "短视频导演"
+  short_description: "从普通观众的需求设计开场、反差和揭晓，输出跨品牌的制片简报"
+  default_prompt: "用 $ad-director 围绕现有素材策划一条普通人能看懂的短视频广告，交付简报。"

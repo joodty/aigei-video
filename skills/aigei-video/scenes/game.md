@@ -4,5 +4,6 @@
 
 可先查 `work/mcp-ten/G/rights-library.json` 的同游戏候选，逐项回看 proof/detail、proof/legacy、实际文件和使用范围。不要复用旧 game-ads 批次的混音、旧结算声或整条成片。画面、音频和配音分别留存。按原始动作时间触发音效。截取区间时同步平移事件，不凭感觉改变时间轴。所有成片保留能复查的游戏、素材名和搜索词。
 
-- 普通游戏广告优先[效果前后对比](../templates/before-after/guide.md)。
+- 游戏内容教学按[内容教程](../references/content-tutorial.md)安排效果反差、步骤和实搜。
+- 游戏直接推广优先[效果前后对比](../templates/before-after/guide.md)。
 - 强调 AI 找素材时看 [MCP](../references/mcp.md)，保留 AI 指令示范及一段足够长的听感。

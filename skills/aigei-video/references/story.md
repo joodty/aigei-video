@@ -1,4 +1,6 @@
-# 3D 与 MCP 单片、批量制作
+# 3D、MCP 与创意分镜制作
+
+多条生产优先用[批次清单](batch.md)管理首条放行、重试和复核。本页的单片命令用于准备输入和调试。creative-01 到 creative-09 采用 hook、step、result、cta 顺序。step 和 result 可连续多镜，shot.show 可直接使用整页缓存给出的视口、滚动和点击位置。
 
 用项目根目录 作工作目录。统一入口 `node skills/aigei-video/story.mjs`。每片独立文件夹，一份 story.json。脚本只读本片声明的输入，不推断作品编号和主题，不调用旧批次程序。依赖 Node、FFmpeg、canvas（缺失时在 skills/aigei-video 内 npm ci）。所有阶段都支持在命令后追加任意数量的任务路径。
 
@@ -19,6 +21,7 @@
 
 | template | 已验证样例目录 | role 顺序 |
 |---|---|---|
+| content-tutorial | [内容教程](content-tutorial.md) | hook → step → source → apply → result → cta |
 | model-find | violin、robot-dog | hook → library → search → select → preview → turn → detail → cta |
 | model-tutorial | town | hook → source → step → result → cta |
 | model-application | 稻草人模型库收尾版（见下文） | before → source → apply → after → cta × 3 |

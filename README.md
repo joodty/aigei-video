@@ -1,5 +1,7 @@
 # 爱给网短视频制片工具
 
+**接手项目请先读 [交接指南](HANDOFF.md)。** 里面有从零试跑、首条样片、改稿经验、批量生产和复盘的步骤，以及需要向原团队单独申请的资料。
+
 把「遇到什么问题、在哪里找、用了有什么变化」拍成一条短视频。包含制片 Skill、批量脚本、素材核验、自动质检和本地看片库。可以只用 Node.js 运行脚本，也可以把 [aigei-video](skills/aigei-video/SKILL.md) 交给 Codex 或 DeepSeek 使用。
 
 **第一次试跑可以不配任何 API Key。** 先按下面的命令检查环境和样例。需要新配音或新画面时，再开通对应服务。
@@ -32,6 +34,8 @@ Set-Location aigei-video
 npm.cmd --prefix skills/aigei-video ci
 node scripts/setup.mjs
 npm.cmd --prefix skills/aigei-video test
+node --test skills/aigei-video-ops/ops.test.mjs
+node skills/aigei-video-ops/ops.mjs demo
 node skills/aigei-video/materials.mjs stats
 ```
 
@@ -100,6 +104,9 @@ node $tool init $sample work/my-batch/my-01
 
 | 任务 | 指南 |
 |---|---|
+| 选题与复盘 | [运营 Skill](skills/aigei-video-ops/SKILL.md) · [选题工作台](library/ops.html)（初始化后在本机打开） |
+| 创意、改稿和跨品牌策划 | [导演 Skill](skills/ad-director/SKILL.md) · [创意库](creative-library/README.md) · [爱给网品牌资料](brands/aigei.md) |
+| 内容教程、连续制作与断点续作 | [内容教程](skills/aigei-video/references/content-tutorial.md) · [批量工具](skills/aigei-video/references/batch.md) · [短配置试验](skills/aigei-video/references/series.md) |
 | 文案、盲审、时长和派工 | [主 Skill](skills/aigei-video/SKILL.md) · [历史文案](skills/aigei-video/references/copy-examples.md) |
 | 手机录制和场景画面 | [APP](skills/aigei-video/references/app-record.md) · [GIF](skills/aigei-video/references/gif-scene.md) |
 | 声音与配乐 | [游戏](skills/aigei-video/scenes/game.md) · [AI 漫剧](skills/aigei-video/references/manju25.md) · [三曲对比](skills/aigei-video/references/music40.md) |

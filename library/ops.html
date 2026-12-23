@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><title>爱给 · 选题与复盘</title>
+<link rel="stylesheet" href="assets/ops.css">
+<script defer src="data/ops-data.js"></script><script defer src="assets/ops-metrics.js"></script><script defer src="assets/ops.js"></script>
+</head><body>
+<header><div class="wrap top"><a class="brand" href="index.html"><svg width="32" height="32" viewBox="0 0 36 36" fill="none" aria-hidden="true"><rect x="1" y="1" width="34" height="34" rx="9" fill="#75edbb"/><path d="M14 9L27 17Q28 18 27 19L14 27Z" fill="#112725"/><path d="M9 11V25" stroke="#112725" stroke-width="2.8" stroke-linecap="round"/></svg>爱给看片库</a>
+<nav><a href="#review">效果复盘</a><a href="#templates">模板库</a><a href="#topics">选题库</a><a href="#plans">排产记录</a></nav>
+<a class="muted" href="index.html">返回看片库 ↗</a></div></header>
+<main class="wrap"><div id="offline" hidden>本地快照 · <a href="http://127.0.0.1:8779/library/ops.html">打开可编辑工作台 ↗</a>　如未运行，请双击片库目录的「启动选题工作台.cmd」。</div>
+<div class="row lead"><div><h1 id="heading"></h1><p id="sub"></p></div><div class="row" id="actions"></div></div>
+<div id="filters" class="row"><div id="stage" class="switch"></div><select id="platform" aria-label="平台"></select>
+<select id="category" aria-label="大类"></select><select id="scope" aria-label="内容范围"></select><input type="search" id="q" placeholder="搜索形式、选题或素材 ID" aria-label="搜索"></div>
+<div id="body"></div><div id="tray" hidden></div>
+</main>
+<dialog id="modal"><div class="row"><h2 id="modalTitle"></h2><button id="close" aria-label="关闭">×</button></div><div id="content"></div><p id="error" role="alert"></p></dialog>
+<div id="toast" role="status" hidden></div>
+</body></html>

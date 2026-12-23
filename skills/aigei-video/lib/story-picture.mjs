@@ -4,6 +4,7 @@ import {once} from 'node:events'
 import {spawn} from 'node:child_process'
 import {createCanvas,loadImage,GlobalFonts} from '@napi-rs/canvas'
 import {check} from './delivery.mjs'
+import {drawEditor} from './tutorial-editor.mjs'
 const cream='#f7f9fc',sub='#c2cbda'
 function lines(text,n){
  const chunks=[]
@@ -46,14 +47,31 @@ function art(ctx){
    if(cache.size>16)cache.delete(cache.keys().next().value)
    if(!cache.has(src))cache.set(src,await loadImage(src))
    const img=cache.get(src)
-   const [sx,sy,w,h]=p.crop??[0,0,img.width,img.height]
+   const [sx,initialY,w,h]=p.crop??[0,0,img.width,img.height]
+   const scroll=p.scrollTo!=null
+   if(scroll)check(Number.isFinite(p.scrollTo)&&p.scrollTo>=0&&p.scrollTo+h<=img.height,'滚动目标超出整页 '+p.key)
+   const delta=Math.min(1,Math.max(0,(progress-.25)/.42))
+   const sy=scroll?initialY+(p.scrollTo-initialY)*delta*delta*(3-2*delta):initialY
    check(sx+w<=img.width&&sy+h<=img.height,'裁区超出源图 '+p.key)
    const [x,y,mw,mh]=p.box??[26,227,668,775]
    const scale=Math.min(mw/w,mh/h)
    const ww=w*scale,hh=h*scale,left=x+(mw-ww)/2,top=y+(mh-hh)/2
    c.save();c.beginPath();c.roundRect(left,top,ww,hh,Math.min(22,ww/4,hh/4));c.clip()
    c.drawImage(img,sx,sy,w,h,left,top,ww,hh);c.restore()
-   if(p.click)cursor(left+p.click[0]*ww,top+p.click[1]*hh,progress)
+   if(p.focus){
+     const [fx,fy]=p.focus
+     check([fx,fy].every(v=>v>=0&&v<=1),'标注点应位于可见画面内')
+     const x=left+ww*fx,y=top+hh*fy
+     c.save()
+     for(const [colour,width] of [['#152034be',9],[accent,4]]){
+       c.strokeStyle=colour;c.lineWidth=width
+       for(let i=0;i<4;i++){
+         c.beginPath();c.arc(x,y,51+18*(1-Math.min(1,progress*4))**2,i*Math.PI/2+.18,(i+1)*Math.PI/2-.18);c.stroke()
+       }
+     }
+     c.restore()
+   }
+   if(p.click&&(!scroll||progress>=.67))cursor(left+p.click[0]*ww,top+p.click[1]*hh,scroll?(progress-.67)/.33:progress)
    if(p.note)text(p.note,913,30,accent)
  }
  function prompt(s,portion){
@@ -80,9 +98,40 @@ function art(ctx){
  async function draw(f){
    const s=shots.findLast(s=>s.frame<=f),k=f-s.frame,u=k/s.n
    c.fillStyle=shade;c.fillRect(0,0,720,1280)
+   if(j.template==='content-tutorial'){
+     const p=s.show.find(v=>k>=v.start&&k<v.end)
+     const action=take(p.key).frames&&!p.box&&!s.editor
+     const view=s.editor?[32,238,656,393]:action?[0,-40,720,1280]:[32,263,656,610]
+     await shot({...p,box:p.box??view},(k-p.start)/Math.max(1,p.end-p.start-1))
+     if(action){
+       const mask=c.createLinearGradient(0,0,0,1280)
+       for(const [y,a] of [[0,.9],[.14,.65],[.25,0],[.65,0],[.75,.86],[.96,1],[1,1]])mask.addColorStop(y,'rgba(8,13,29,'+a+')')
+       c.fillStyle=mask;c.fillRect(0,0,720,1280)
+     }
+     text('爱给网',66,33,cream,39,132,'left')
+     text('AI 配音',66,21,sub,664,120,'right')
+     const titleSize=Math.min(62,Math.floor(620/Math.max(1,s.title.length)))
+     text(s.title,168,Math.max(37,titleSize),cream,351,628)
+     const caption=lines(s.line,15)
+     check(caption.length<=2,'教程字幕请拆成短句 '+s.line)
+     if(s.editor)drawEditor(s,k/30,{c,text,box,accent})
+     caption.forEach((l,i)=>text(l,(s.editor?1005:966)+(i-(caption.length-1)/2)*49,38,accent,331,582))
+     if(s.note||j.credit)text(s.note||j.credit,1050,26,cream,332,581)
+     if(s.note&&j.credit)text(j.credit,1095,22,sub,332,581)
+     const level=bars[f]||0
+     if(level>0&&!s.editor&&!s.voice){
+       for(let i=0;i<47;i++){
+         const a=bars[Math.max(s.frame,f-46+i)]||0
+         const h=3+Math.min(35,a*41)
+         box(173+i*7,1140-h/2,4,h,2,accent)
+       }
+     }
+     return canvas
+   }
    text('爱给网',68,34,accent,43,128,'left')
    box(170,53,2,27,1,'#526273')
-   text(mcp?'MCP':'3D 模型',68,25,sub,193,148,'left')
+   const creative=j.template.startsWith('creative-')
+   text(creative?j.delivery.product:mcp?'MCP':'3D 模型',68,25,sub,193,148,'left')
    text(j.delivery.format,68,23,sub,676,295,'right')
    text(s.title,161,49)
    if(s.role==='prompt')prompt(s,u)
@@ -99,8 +148,12 @@ function art(ctx){
        box(419+i*6,960-h/2,4,h,2,accent)
      }
    }
-   text(s.line,1062,37,accent)
-   text(s.note||j.credit||'',1128,24,sub)
+   if(creative){
+     const captions=lines(s.line,16)
+     check(captions.length<=2,'本句字幕需精简或拆镜头 '+s.line)
+     captions.forEach((line,i)=>text(line,1060+(i-(captions.length-1)/2)*50,37,accent))
+   }else text(s.line,1062,37,accent)
+   text(s.note||j.credit||'',creative?1148:1128,24,sub)
    if(mcp)text('流程示意  ·  MCP 提供素材，AI 助手剪辑',1195,22,sub)
    else text(j.delivery.topic,1195,23,sub)
    box(43,1241,634,5,2,'#364252');box(43,1241,Math.max(3,634*(f+1)/frame),5,2,accent)

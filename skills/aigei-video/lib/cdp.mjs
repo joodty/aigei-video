@@ -80,10 +80,7 @@ export async function openCdpTab(debugUrl, initialUrl = 'about:blank') {
     throw new PipelineError(10, 'cdp', 'CHROME_UNAVAILABLE', `无法连接专用 Chrome (${base})，请先启动 start-agent-chrome.ps1: ${err.message}`);
   }
   const client = new CdpClient(target.webSocketDebuggerUrl);
-  await client.connect();
-  await client.send('Page.enable');
-  await client.send('Runtime.enable');
-  return {
+  const tab = {
     client,
     targetId: target.id,
     async dispose() {
@@ -91,4 +88,13 @@ export async function openCdpTab(debugUrl, initialUrl = 'about:blank') {
       try { await fetch(`${base}/json/close/${target.id}`); } catch {}
     },
   };
+  try {
+    await client.connect();
+    await client.send('Page.enable');
+    await client.send('Runtime.enable');
+    return tab;
+  } catch (error) {
+    await tab.dispose();
+    throw error;
+  }
 }

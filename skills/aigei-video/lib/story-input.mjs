@@ -6,6 +6,8 @@ import {manjuVoice,synthesizeDoubaoLine} from './tts-doubao.mjs'
 import {loadEnv} from './env.mjs'
 
 export const kinds={
+ 'content-tutorial':['hook','step','source','apply','result','cta'],
+ ...Object.fromEntries(Array.from({length:9},(_,i)=>['creative-0'+(i+1),['hook','step','result','cta']])),
  'model-find':['hook','library','search','select','preview','turn','detail','cta'],
  'model-tutorial':['hook','source','step','result','cta'],
  'model-application':['before','source','apply','after','cta'],
@@ -37,6 +39,25 @@ export function openStory(file){
    if(s.voice)check(typeof s.voice==='string'&&s.text?.trim(),'配音必须配台词')
  }
  check(last===order.length-1,'缺少收尾')
+ const tutorial=j.template==='content-tutorial'
+ if(tutorial||j.template.startsWith('creative-')){
+   check(j.delivery.product?.trim()&&j.delivery.format?.trim(),'请填写片头产品和创意名称')
+   const first=j.shots[0],lastShot=j.shots.at(-1)
+   if(tutorial){
+     check(j.shots.some(s=>s.role==='source'&&s.voice&&s.text.includes('爱给网')),'教程找素材时需要口播爱给网')
+     check(lastShot.voice&&j.shots.filter(s=>s.role==='cta').length===1,'教程末尾保留一次创作邀请')
+     const result=j.shots.filter(s=>s.role==='result')
+     check(result.every(s=>!s.voice),'完整效果段不放旁白')
+     if(j.delivery.product==='音效')check(result.some(s=>s.sounds?.length||s.events),'完整效果段缺少实际音效')
+   }else{
+     check(first.voice&&first.text.slice(0,10).includes('爱给网')&&lastShot.voice,'检查首句品牌和片尾口播')
+     check(j.shots.filter(s=>s.role==='hook').length===1&&j.shots.filter(s=>s.role==='cta').length===1,'避免重复开场或收尾')
+   }
+   for(const s of j.shots){
+     check(!/本地试片|创意试拍|未发布|已试片/.test([s.text,s.line,s.title,s.note].join(' ')),'画面或旁白含内部状态')
+     if(!s.voice)check(s.seconds>0,'无口播的展示段要写时长')
+   }
+ }
  const mcp=j.template.startsWith('mcp-')
  if(mcp){
    for(const role of order)check(j.shots.filter(s=>s.role===role).length===1,'MCP 阶段重复 '+role)
@@ -48,21 +69,25 @@ export function openStory(file){
 }
 
 // 显式调用时才合成，按段缓存，配音与文字一并写到新的任务草稿。
-export async function voice(ctx){
+export async function voice(ctx,paused=()=>false){
  const {dir,j,at}=ctx,env=loadEnv()
- let segment=0
+ let segment=0,cached=0
  for(const s of j.shots){
   if(!s.voice)continue
+  check(!paused(),'批次暂停，未合成下一句')
   segment++
   const old=j.assets[s.voice]
-  if(old?.text===s.text&&old.file&&fs.existsSync(path.resolve(dir,old.file)))continue
+  if(old?.text===s.text&&old.file&&fs.existsSync(path.resolve(dir,old.file))&&
+    (!old.sha256||sha(path.resolve(dir,old.file))===old.sha256)){cached++;continue}
   const x=await synthesizeDoubaoLine({text:s.text,...manjuVoice(segment),apiKey:env.doubaoApiKey,
     modelId:env.doubaoModelId,ffmpegPath:env.ffmpegPath,cacheDir:path.join(root,'work/tts_cache')})
+  if(x.cached)cached++
   j.assets[s.voice]={file:path.relative(dir,x.path).replaceAll('\\','/'),text:s.text,url:'local:tts/'+sha(x.path),
     license:old?.license||'',evidence:old?.evidence||''}
  }
  write(at('voiced.json'),j)
  console.log(ctx.id,'已生成 voiced.json，核对服务许可后再整理用料')
+ return {segments:segment,cached,generated:segment-cached}
 }
 
 export function prepare(ctx,draft=false){
